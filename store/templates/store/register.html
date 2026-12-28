@@ -1,0 +1,59 @@
+{% extends 'store/base.html' %}
+
+{% block title %}Create Account | LUXORA{% endblock %}
+
+{% block content %}
+
+<section class="auth-wrap">
+
+    <div class="auth-card">
+
+        <p class="eyebrow">JOIN THE COLLECTION</p>
+
+        <h1>Create your <em>account.</em></h1>
+
+        <p class="auth-sub">
+            A better way to keep track of the things you love.
+        </p>
+
+
+        <form method="post" class="auth-form">
+
+            {% csrf_token %}
+
+            {% for field in form %}
+
+                <label>
+                    {{ field.label }}
+
+                    {{ field }}
+
+                    {% if field.help_text %}
+                        <small class="help-text">{{ field.help_text|safe }}</small>
+                    {% endif %}
+
+                    {% for error in field.errors %}
+                        <small class="form-error">{{ error }}</small>
+                    {% endfor %}
+
+                </label>
+
+            {% endfor %}
+
+            <button class="btn btn-dark btn-wide">
+                Create account <span>↗</span>
+            </button>
+
+        </form>
+
+
+        <p class="auth-bottom">
+            Already have an account?
+            <a href="{% url 'login' %}">Sign in</a>
+        </p>
+
+    </div>
+
+</section>
+
+{% endblock %}

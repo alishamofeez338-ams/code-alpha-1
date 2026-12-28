@@ -1,0 +1,75 @@
+{% extends 'store/base.html' %}
+
+{% block title %}My Orders | LUXORA{% endblock %}
+
+{% block content %}
+
+<section class="page-intro compact-intro">
+    <p class="eyebrow">YOUR LUXORA ACCOUNT</p>
+    <h1>Order <em>history.</em></h1>
+</section>
+
+
+<section class="orders-wrap">
+
+    {% for order in orders %}
+
+    <article class="order-card">
+
+        <div class="order-head">
+
+            <div>
+                <p class="eyebrow">ORDER #{{ order.id }}</p>
+
+                <span>
+                    {{ order.created_at|date:'d M Y · g:i A' }}
+                </span>
+            </div>
+
+            <span class="status-pill">
+                {{ order.status }}
+            </span>
+
+        </div>
+
+
+        <div class="order-products">
+
+            {% for item in order.items.all %}
+
+            <div>
+                <span>{{ item.product_name }} × {{ item.quantity }}</span>
+                <strong>Rs. {{ item.subtotal|floatformat:0 }}</strong>
+            </div>
+
+            {% endfor %}
+
+        </div>
+
+
+        <div class="order-foot">
+            <span>Cash on Delivery</span>
+            <strong>Total · Rs. {{ order.total|floatformat:0 }}</strong>
+        </div>
+
+    </article>
+
+    {% empty %}
+
+    <div class="empty-state">
+
+        <h2>No orders yet.</h2>
+
+        <p>Your next favourite thing is waiting to be discovered.</p>
+
+        <a class="btn btn-dark" href="{% url 'product_list' %}">
+            Start shopping
+        </a>
+
+    </div>
+
+    {% endfor %}
+
+</section>
+
+{% endblock %}

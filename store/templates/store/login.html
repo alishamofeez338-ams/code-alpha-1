@@ -1,0 +1,58 @@
+{% extends 'store/base.html' %}
+
+{% block title %}Sign In | LUXORA{% endblock %}
+
+{% block content %}
+
+<section class="auth-wrap">
+
+    <div class="auth-card">
+
+        <p class="eyebrow">WELCOME BACK</p>
+
+        <h1>Good to see <em>you.</em></h1>
+
+        <p class="auth-sub">
+            Sign in to continue to your LUXORA account.
+        </p>
+
+
+        <form method="post" class="auth-form">
+
+            {% csrf_token %}
+
+            {% if form.errors %}
+                <p class="form-error">
+                    Your username or password was not correct. Please try again.
+                </p>
+            {% endif %}
+
+            <label>
+                Username
+                <input name="username" required autofocus>
+            </label>
+
+            <label>
+                Password
+                <input type="password" name="password" required>
+            </label>
+
+            <input type="hidden" name="next" value="{{ next }}">
+
+            <button class="btn btn-dark btn-wide">
+                Sign in <span>↗</span>
+            </button>
+
+        </form>
+
+
+        <p class="auth-bottom">
+            New to LUXORA?
+            <a href="{% url 'register' %}">Create an account</a>
+        </p>
+
+    </div>
+
+</section>
+
+{% endblock %}

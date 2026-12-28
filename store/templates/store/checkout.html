@@ -1,0 +1,105 @@
+{% extends 'store/base.html' %}
+
+{% block title %}Checkout | LUXORA{% endblock %}
+
+{% block content %}
+
+<section class="page-intro compact-intro">
+    <p class="eyebrow">ALMOST YOURS</p>
+    <h1>Secure <em>checkout.</em></h1>
+</section>
+
+
+<section class="checkout-layout">
+
+    <form method="post" class="checkout-form">
+
+        {% csrf_token %}
+
+        <h2>Delivery details</h2>
+
+        <div class="form-grid">
+
+            <label>
+                Full name
+                <input name="full_name"
+                       value="{{ request.user.get_full_name }}"
+                       required>
+            </label>
+
+            <label>
+                Email address
+                <input type="email"
+                       name="email"
+                       value="{{ request.user.email }}"
+                       required>
+            </label>
+
+            <label>
+                Phone number
+                <input name="phone"
+                       required
+                       placeholder="03XX XXXXXXX">
+            </label>
+
+            <label>
+                City
+                <input name="city" required>
+            </label>
+
+            <label class="full-field">
+                Delivery address
+                <textarea name="address" rows="3" required></textarea>
+            </label>
+
+            <label>
+                Postal code (optional)
+                <input name="postal_code">
+            </label>
+
+        </div>
+
+
+        <div class="payment-choice">
+
+            <h3>Payment method</h3>
+
+            <label>
+                <input type="radio" checked disabled>
+                Cash on Delivery
+                <small>Pay when your order arrives</small>
+            </label>
+
+        </div>
+
+
+        <button class="btn btn-dark btn-wide" type="submit">
+            Place order · Rs. {{ total|floatformat:0 }} <span>↗</span>
+        </button>
+
+    </form>
+
+
+    <aside class="summary-card checkout-summary">
+
+        <p class="eyebrow">YOUR ORDER</p>
+
+        {% for row in rows %}
+
+        <div class="checkout-item">
+            <span>{{ row.product.name }} × {{ row.quantity }}</span>
+            <strong>Rs. {{ row.subtotal|floatformat:0 }}</strong>
+        </div>
+
+        {% endfor %}
+
+        <div class="summary-line summary-total">
+            <span>Total</span>
+            <strong>Rs. {{ total|floatformat:0 }}</strong>
+        </div>
+
+    </aside>
+
+</section>
+
+{% endblock %}

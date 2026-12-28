@@ -1,0 +1,129 @@
+{% extends 'store/base.html' %}
+
+{% block title %}Your Bag | LUXORA{% endblock %}
+
+{% block content %}
+
+<section class="page-intro compact-intro">
+    <p class="eyebrow">YOUR SELECTION</p>
+    <h1>Your <em>bag.</em></h1>
+</section>
+
+<section class="cart-layout">
+
+{% if rows %}
+
+<div class="cart-items">
+
+    {% for row in rows %}
+
+    <article class="cart-item">
+
+        <a class="cart-thumb" href="{% url 'product_detail' row.product.slug %}">
+
+            {% if row.product.image_url %}
+                <img src="{{ row.product.image_url }}" alt="{{ row.product.name }}">
+            {% else %}
+                <div class="image-placeholder">LUXORA</div>
+            {% endif %}
+
+        </a>
+
+        <div class="cart-item-info">
+
+            <a class="product-name" href="{% url 'product_detail' row.product.slug %}">
+                {{ row.product.name }}
+            </a>
+
+            <p>{{ row.product.category.name|default:'The collection' }}</p>
+
+            <strong>Rs. {{ row.product.price|floatformat:0 }}</strong>
+
+            <form method="post"
+                  action="{% url 'cart_update' row.product.id %}"
+                  class="quantity-form">
+
+                {% csrf_token %}
+
+                <label>
+                    Qty
+                    <input type="number"
+                           name="quantity"
+                           value="{{ row.quantity }}"
+                           min="1"
+                           max="{{ row.product.stock }}">
+                </label>
+
+                <button class="text-link">Update</button>
+
+            </form>
+
+        </div>
+
+        <div class="cart-item-end">
+
+            <strong>Rs. {{ row.subtotal|floatformat:0 }}</strong>
+
+            <a class="remove-link"
+               href="{% url 'cart_remove' row.product.id %}">
+                Remove
+            </a>
+
+        </div>
+
+    </article>
+
+    {% endfor %}
+
+</div>
+
+
+<aside class="summary-card">
+
+    <p class="eyebrow">ORDER SUMMARY</p>
+
+    <div class="summary-line">
+        <span>Subtotal</span>
+        <strong>Rs. {{ total|floatformat:0 }}</strong>
+    </div>
+
+    <div class="summary-line">
+        <span>Delivery</span>
+        <span>Calculated at checkout</span>
+    </div>
+
+    <div class="summary-line summary-total">
+        <span>Total</span>
+        <strong>Rs. {{ total|floatformat:0 }}</strong>
+    </div>
+
+    <a class="btn btn-dark btn-wide" href="{% url 'checkout' %}">
+        Continue to checkout <span>↗</span>
+    </a>
+
+    <a class="continue-link" href="{% url 'product_list' %}">
+        ← Continue shopping
+    </a>
+
+</aside>
+
+
+{% else %}
+
+<div class="empty-state cart-empty">
+
+    <h2>Your bag is taking a breather.</h2>
+
+    <p>There is nothing here just yet. Find something you love.</p>
+
+    <a class="btn btn-dark" href="{% url 'product_list' %}">
+        Explore the collection
+    </a>
+
+</div>
+
+{% endif %}
+
+</section>
+
+{% endblock %}

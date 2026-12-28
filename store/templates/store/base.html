@@ -1,0 +1,105 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}LUXORA | Luxury Shopping{% endblock %}</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="{% static 'store/css/style.css' %}">
+</head>
+
+<body>
+
+<div class="announcement">
+    A considered collection. Complimentary delivery on orders over Rs. 15,000.
+</div>
+
+<header class="site-header">
+
+    <a class="logo" href="{% url 'home' %}">
+        LUX<span>O</span>RA<span class="logo-dot">.</span>
+    </a>
+
+    <nav class="main-nav" id="mainNav">
+        <a href="{% url 'home' %}">Home</a>
+        <a href="{% url 'product_list' %}">Shop All</a>
+        <a href="{% url 'product_list' %}?category=essentials">Essentials</a>
+        <a href="{% url 'product_list' %}?category=accessories">Accessories</a>
+    </nav>
+
+    <div class="header-actions">
+
+        <form class="search-form" action="{% url 'product_list' %}" method="get">
+            <input name="q" placeholder="Search products..." value="{{ request.GET.q|default:'' }}">
+            <button type="submit">⌕</button>
+        </form>
+
+        {% if user.is_authenticated %}
+            <a class="account-link" href="{% url 'orders' %}">My Orders</a>
+
+            <form method="post" action="{% url 'logout' %}">
+                {% csrf_token %}
+                <button class="account-link">Sign Out</button>
+            </form>
+        {% else %}
+            <a class="account-link" href="{% url 'login' %}">Sign In</a>
+        {% endif %}
+
+        <a class="bag-link" href="{% url 'cart' %}">
+            Bag <span>{{ cart_count }}</span>
+        </a>
+
+    </div>
+
+    <button class="menu-toggle" id="menuToggle">☰</button>
+
+</header>
+
+{% if messages %}
+<div class="messages">
+    {% for message in messages %}
+        <div class="message {{ message.tags }}">
+            {{ message }}
+        </div>
+    {% endfor %}
+</div>
+{% endif %}
+
+<main>
+    {% block content %}
+    {% endblock %}
+</main>
+
+<footer class="footer">
+
+    <div class="footer-brand">
+        <a class="logo" href="{% url 'home' %}">LUX<span>O</span>RA.</a>
+        <p>Thoughtful design. Everyday distinction.</p>
+    </div>
+
+    <div>
+        <strong>Explore</strong>
+        <a href="{% url 'product_list' %}">Shop All</a>
+        <a href="{% url 'orders' %}">Your Orders</a>
+    </div>
+
+    <div>
+        <strong>Customer Care</strong>
+        <a href="mailto:hello@luxora.example">Contact Us</a>
+        <span>Mon–Sat · 9am–6pm</span>
+    </div>
+
+    <div class="copyright">
+        © 2026 LUXORA. All rights reserved.
+    </div>
+
+</footer>
+
+<script src="{% static 'store/js/main.js' %}"></script>
+
+</body>
+</html>

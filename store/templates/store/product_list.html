@@ -1,0 +1,112 @@
+{% extends 'store/base.html' %}
+
+{% block title %}Shop | LUXORA{% endblock %}
+
+{% block content %}
+
+<section class="page-intro">
+
+    <p class="eyebrow">THE LUXORA COLLECTION</p>
+
+    <h1>Considered <em>objects.</em></h1>
+
+    <p>Explore pieces selected for their form, function and feeling.</p>
+
+</section>
+
+
+<section class="shop-layout">
+
+    <aside class="filters">
+
+        <h3>Categories</h3>
+
+        <a class="filter-link {% if not active_category %}active{% endif %}"
+           href="{% url 'product_list' %}">
+            All Products
+        </a>
+
+        {% for category in categories %}
+
+        <a class="filter-link {% if active_category == category.slug %}active{% endif %}"
+           href="?category={{ category.slug }}">
+            {{ category.name }}
+        </a>
+
+        {% endfor %}
+
+    </aside>
+
+
+    <div class="shop-results">
+
+        <div class="results-top">
+            <span>{{ products|length }} pieces</span>
+            <span>
+                {% if query %}
+                    Results for "{{ query }}"
+                {% else %}
+                    The complete edit
+                {% endif %}
+            </span>
+        </div>
+
+
+        <div class="product-grid">
+
+            {% for product in products %}
+
+            <article class="product-card">
+
+                <a class="product-image" href="{% url 'product_detail' product.slug %}">
+
+                    {% if product.image_url %}
+                        <img src="{{ product.image_url }}" alt="{{ product.name }}">
+                    {% else %}
+                        <div class="image-placeholder">LUXORA</div>
+                    {% endif %}
+
+                </a>
+
+                <div class="product-meta">
+
+                    <div>
+                        <a class="product-name" href="{% url 'product_detail' product.slug %}">
+                            {{ product.name }}
+                        </a>
+
+                        <p>{{ product.category.name|default:'The collection' }}</p>
+                    </div>
+
+                    <strong>Rs. {{ product.price|floatformat:0 }}</strong>
+
+                </div>
+
+                <form method="post" action="{% url 'cart_add' product.id %}">
+                    {% csrf_token %}
+                    <input type="hidden" name="next" value="{% url 'product_list' %}">
+
+                    <button class="quick-add" {% if product.stock == 0 %}disabled{% endif %}>
+                        {% if product.stock %}+ Add to bag{% else %}Sold out{% endif %}
+                    </button>
+                </form>
+
+            </article>
+
+            {% empty %}
+
+            <div class="empty-state">
+                <h3>No pieces found.</h3>
+                <p>Try another search or browse the full collection.</p>
+                <a class="text-link" href="{% url 'product_list' %}">Clear filters ↗</a>
+            </div>
+
+            {% endfor %}
+
+        </div>
+
+    </div>
+
+</section>
+
+{% endblock %}
